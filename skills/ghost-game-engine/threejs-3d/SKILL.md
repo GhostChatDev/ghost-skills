@@ -10,6 +10,12 @@ scene, point a camera at them, add lights, and then draw that scene again and
 again — about 60 times a second — moving things a little each time. Three.js
 gives you drawing; movement, collisions and rules are your code.
 
+Starting a new 3D game? Copy `GhostChatDev/ghost-game-template` first. It is
+this skill already applied, plus the `game-loop-contract` screens and 10
+browser checks. Where its `AGENTS.md` differs from this file (a fixed 1/60 s
+timestep instead of a capped delta, an import map instead of `package.json`,
+no shadows by default), the template wins inside that repository.
+
 ## When to use it
 
 - The game is 3D on the web and no full engine is wanted.

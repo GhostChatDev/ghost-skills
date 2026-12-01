@@ -14,11 +14,14 @@
     "verification": "See docs/repositories.md: a source is only recorded there when a tool returned its fields. This manifest never carries a licence, version or verification date of its own; read that file."
   },
   "library": "ghost-game-engine",
-  "library_version": "1.0.0",
+  "library_version": "1.1.0",
   "source_catalog": "docs/repositories.md",
   "skills": [
     {"id": "game-planning-and-scope", "path": "game-planning-and-scope/SKILL.md", "description": "Turn a game idea into a one-build brief with scope, mechanics and a done check.", "tags": ["planning", "scope", "brief"], "engines": [], "requires": [], "references": []},
+    {"id": "game-genres", "path": "game-genres/SKILL.md", "description": "Turn a genre (runner, platformer, match-3, word, tower defense, idle, deckbuilder, racing...) into a first build: loop, three mechanics, engine, skills, window.game fields, checks and traps.", "tags": ["genre", "2d", "3d", "puzzle", "word", "tower-defense", "arcade", "strategy", "casual", "planning"], "engines": [], "requires": [], "references": []},
+    {"id": "art-styles", "path": "art-styles/SKILL.md", "description": "Build one consistent look in code: low poly, voxel, toon, pixel art, flat, neon, isometric, clay, cozy, dark, 1-bit, paper.", "tags": ["art", "style", "low-poly", "voxel", "pixel-art", "toon", "isometric", "palette"], "engines": ["threejs"], "requires": [], "references": ["https://github.com/mrdoob/three.js"]},
     {"id": "engine-selection", "path": "engine-selection/SKILL.md", "description": "Pick one primary engine by reading the target repo and the real requirements.", "tags": ["planning", "engines", "decision"], "engines": [], "requires": [], "references": ["https://github.com/phaserjs/phaser", "https://github.com/mrdoob/three.js", "https://github.com/pixijs/pixijs", "https://github.com/KilledByAPixel/LittleJS", "https://github.com/melonjs/melonJS"]},
+    {"id": "game-loop-contract", "path": "game-loop-contract/SKILL.md", "description": "Give every browser game the same screens, button words, window.game state, pause and restart, so the same checks pass in any engine.", "tags": ["screens", "pause", "restart", "save", "window.game", "testing", "contract"], "engines": [], "requires": [], "references": []},
     {"id": "phaser-2d", "path": "phaser-2d/SKILL.md", "description": "Build a 2D browser game with Phaser scenes, sprites, physics and input.", "tags": ["2d", "browser", "phaser"], "engines": ["phaser"], "requires": ["node22", "npm"], "references": ["https://github.com/phaserjs/phaser"]},
     {"id": "littlejs-small-games", "path": "littlejs-small-games/SKILL.md", "description": "Build a compact browser game in a few files with LittleJS.", "tags": ["2d", "browser", "small", "littlejs"], "engines": ["littlejs"], "requires": [], "references": ["https://github.com/KilledByAPixel/LittleJS"]},
     {"id": "threejs-3d", "path": "threejs-3d/SKILL.md", "description": "Render and run a 3D browser game with three.js, adding game systems explicitly.", "tags": ["3d", "browser", "threejs", "rendering"], "engines": ["threejs"], "requires": ["node22"], "references": ["https://github.com/mrdoob/three.js"]},

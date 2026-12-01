@@ -16,7 +16,9 @@ user's own project.
 1. Open `skills/INDEX.md`. It lists every skill with a one-line "when to use it".
 2. Match the task against those lines. Usually **two or three** match, not ten.
    A Phaser game with sound and a title screen matches `phaser-2d`,
-   `zzfx-sound-effects`, `animejs-motion` and `web-game-testing` — nothing else.
+   `zzfx-sound-effects`, `animejs-motion`, `game-loop-contract` and
+   `web-game-testing` — nothing else. A brand-new game follows the golden path
+   in `INDEX.md` (planning, genre, style, engine, loop contract, testing).
 3. Follow **all** the skills that match. Do not pick one and drop the rest.
 4. When two skills could do the same job (Motion vs Anime.js, ZzFX vs Tone.js vs
    Howler), the index's rules say which one wins. Pick one per job and say why.
@@ -48,6 +50,13 @@ that matter for them: `## Browser audio restrictions`, `## Accessibility`,
 `## Reduced motion and accessibility`, `## Mobile performance`,
 `## Performance limits`, and `## Known limitations`. Read those too; they are
 requirements, not notes.
+
+The three catalog skills (`game-loop-contract`, `game-genres`, `art-styles`)
+keep the same frame (Purpose, When to use it, When not to use it, Required
+inputs, Steps, Upstream references, licence cautions, acceptance criteria,
+Known limitations) around one large body section: `## The contract`,
+`## The genres` or `## The styles`. In a catalog, read only the block for your
+genre or style.
 
 Stop at step 2 if the skill says it does not fit.
 

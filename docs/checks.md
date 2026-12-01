@@ -41,6 +41,25 @@ change.
       whatever language it is written in. That is why the checks here are a
       checklist instead of a script.
 
+## The automatic part (since 2026-12-01)
+
+`.github/workflows/skills-lint.yml` runs on every push. Its script is written
+inside the YAML, so no `.mjs` file exists in the repository and the Ghost
+Screenshots check still sees a docs-only repo. It fails when:
+
+- `manifest.json` does not parse, misses a field, has a duplicate id, or a
+  `path` that does not exist;
+- a skill folder has no manifest entry, no row in `skills/INDEX.md`, or no link
+  in `skills/ghost-game-engine/README.md`;
+- a `SKILL.md` does not start with `# Skill: `, lacks Purpose / When to use it /
+  When not to use it / Steps, or contains TODO or TBD;
+- a skill count written in `README.md`, `PROJECT-INSTRUCTIONS.md`,
+  `skills/INDEX.md` or the library README differs from the number of folders.
+
+Run on the commit before it was added, it reported `README.md says 20 skills,
+the library has 25` and the same for `PROJECT-INSTRUCTIONS.md`. The rest of this
+checklist (plain words, licences, no invented rules) is still done by reading.
+
 ## What was actually checked, and when
 
 Checked on 2026-11-25 by a Node script. That script must live **outside** this

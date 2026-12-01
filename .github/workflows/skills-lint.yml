@@ -1,0 +1,75 @@
+name: Skills Lint
+# Keeps the three skill lists and the counts in the docs in step with the folders on disk.
+# The script lives inside this YAML on purpose: a .mjs file anywhere in the repo makes the Ghost Screenshots
+# check serve the repo as a website (see docs/checks.md), and .github is skipped by that check.
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Manifest, indexes, counts and sections agree
+        run: |
+          node --input-type=module <<'GHOST_LINT'
+          import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+          const LIB = "skills/ghost-game-engine";
+          const fails = [];
+          const fail = (m) => { fails.push(m); console.log("::error::" + m); };
+
+          let manifest;
+          try { manifest = JSON.parse(readFileSync(`${LIB}/manifest.json`, "utf8")); }
+          catch (e) { fail(`manifest.json does not parse: ${e.message}`); process.exit(1); }
+          const skills = manifest.skills || [];
+          const ids = skills.map((s) => s.id);
+          const folders = readdirSync(LIB).filter((f) => statSync(`${LIB}/${f}`).isDirectory()).sort();
+          const N = folders.length;
+
+          for (const s of skills) {
+            for (const k of ["id", "path", "description", "tags", "engines", "requires", "references"]) {
+              if (!(k in s)) fail(`manifest: ${s.id || "?"} has no "${k}"`);
+            }
+            if (!existsSync(`${LIB}/${s.path}`)) fail(`manifest: ${s.id} path ${s.path} does not exist`);
+            if (s.path !== `${s.id}/SKILL.md`) fail(`manifest: ${s.id} path should be ${s.id}/SKILL.md, is ${s.path}`);
+          }
+          for (const d of ids.filter((id, i) => ids.indexOf(id) !== i)) fail(`manifest: duplicate id ${d}`);
+
+          const index = readFileSync("skills/INDEX.md", "utf8");
+          const libReadme = readFileSync(`${LIB}/README.md`, "utf8");
+          for (const f of folders) {
+            if (!ids.includes(f)) fail(`folder ${f}/ is not in manifest.json`);
+            if (!index.includes("`" + f + "/`")) fail(`folder ${f}/ has no row in skills/INDEX.md`);
+            if (!libReadme.includes(`](${f}/SKILL.md)`)) fail(`folder ${f}/ has no link in ${LIB}/README.md`);
+            const file = `${LIB}/${f}/SKILL.md`;
+            if (!existsSync(file)) { fail(`${f}/ has no SKILL.md`); continue; }
+            const text = readFileSync(file, "utf8");
+            if (!/^# Skill: /.test(text)) fail(`${file}: first line must start with "# Skill: "`);
+            for (const h of ["## Purpose", "## When to use it", "## When not to use it", "## Steps"]) {
+              if (!text.includes(`\n${h}\n`)) fail(`${file}: missing section "${h}"`);
+            }
+            if (/\bTODO\b|\bTBD\b/.test(text)) fail(`${file}: has TODO or TBD`);
+          }
+
+          // Every count written in prose must equal the number of folders.
+          const counts = [
+            ["README.md", /ghost-game-engine\/`: (\d+) skills/],
+            ["PROJECT-INSTRUCTIONS.md", /lists all (\d+) game skills/],
+            ["skills/INDEX.md", /index of the (\d+) game skills/],
+            [`${LIB}/README.md`, /## The (\d+) skills/],
+            [`${LIB}/README.md`, /Do not load all (\d+)/],
+          ];
+          for (const [file, re] of counts) {
+            const m = readFileSync(file, "utf8").match(re);
+            if (!m) fail(`${file}: the count sentence (${re}) is gone; put it back or update this lint`);
+            else if (Number(m[1]) !== N) fail(`${file} says ${m[1]} skills, the library has ${N}`);
+          }
+          if (skills.length !== N) fail(`manifest.json lists ${skills.length} skills, the library has ${N} folders`);
+
+          console.log(fails.length ? `\n${fails.length} problem(s)` : `OK: ${N} skills; manifest, INDEX.md, README tables, counts and sections agree`);
+          process.exit(fails.length ? 1 : 0);
+          GHOST_LINT

@@ -2,7 +2,7 @@
 
 Shared game-development skills for Ghost Code and Ghost Chat.
 
-The library is `skills/ghost-game-engine/`: 20 skills, one folder each, one
+The library is `skills/ghost-game-engine/`: 28 skills, one folder each, one
 `SKILL.md` per folder. `skills/INDEX.md` lists them, where each one lives and
 when to use it. `skills/ghost-game-engine/README.md` is the game-side index and
 `skills/ghost-game-engine/manifest.json` is the machine-readable list of every
