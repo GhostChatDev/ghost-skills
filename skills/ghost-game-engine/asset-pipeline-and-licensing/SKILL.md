@@ -41,8 +41,10 @@ record of where each file came from and what its licence allows.
 9. 3D models made in Blender by an agent: follow `references/blender-pipeline/`
    in `GhostChatDev/ghost-project-template` (an asset brief, a plain `.glb`
    first, QA through to the app loading it). It applies only when `PRODUCT.md`
-   selects Blender asset production, and Blender does not run in Ghost Code's
-   cloud sandbox: say which steps actually ran.
+   selects Blender asset production. The working example is
+   `GhostChatDev/ghost-blender-lab`: Blender runs headless as the `bpy` Python
+   module (Python 3.13, no install, no GPU) and a GitHub Actions job builds,
+   checks and loads each `.glb`. Say which steps actually ran.
 
 ## Upstream references
 
