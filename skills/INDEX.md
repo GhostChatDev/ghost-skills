@@ -1,11 +1,24 @@
 # Skills index
 
 Read this file first. Then open `skills/ghost-game-engine/README.md`, which is
-the index of the 25 game skills, and load **only** the ones that match the task.
+the index of the 28 game skills, and load **only** the ones that match the task.
 If several match, follow all of them.
 
 How to find, read and apply a skill (and why a GitHub link alone does nothing):
 [HOW-TO-USE.md](HOW-TO-USE.md).
+
+## The golden path for a new browser game
+
+Same order every time, so every game comes out the same shape:
+
+1. `game-planning-and-scope`: the one-build brief.
+2. `game-genres`: the genre's loop, three mechanics, `window.game` fields and checks.
+3. `art-styles`: one look, one palette, one material, one light.
+4. `engine-selection`: one engine. For 3D, start from `GhostChatDev/ghost-game-template`.
+5. `game-loop-contract`: title / playing / paused / over, before any gameplay.
+6. The engine skill (`phaser-2d`, `littlejs-small-games`, `threejs-3d`, `pixijs-rendering`), then only the
+   feature skills the genre block names (sound, AI, tilemaps...).
+7. `web-game-testing` and `performance-and-accessibility`: prove it, at phone width, before saying it works.
 
 Every skill lives in `skills/ghost-game-engine/<folder>/SKILL.md`.
 
@@ -36,6 +49,9 @@ Every skill lives in `skills/ghost-game-engine/<folder>/SKILL.md`.
 | Motion Interface Animation | `motion-ui/` | Menus, screens and HUD motion in a React/Vue app, with reduced-motion support. | ready |
 | Anime.js Timelines and Titles | `animejs-motion/` | Title screens, staggered entrances, SVG line drawing, sequenced intros. | ready |
 | tsParticles | `tsparticles/` | Ambient backgrounds, weather, confetti — with a particle-count limit. | ready |
+| Game Loop Contract | `game-loop-contract/` | Every browser game: the four screens, button words, `window.game`, pause, restart and save that the checks rely on. | ready |
+| Game Genres | `game-genres/` | Turning a genre (2D, 3D, puzzle, word, tower defense, idle, card, racing, rhythm...) into a first build. | ready |
+| Art Styles | `art-styles/` | Building one consistent look in code: low poly, voxel, toon, pixel art, neon, isometric and more. | ready |
 
 `ready` means the rules are written in full. To add a skill, add a folder with a
 `SKILL.md`, add its row here and to `skills/ghost-game-engine/manifest.json`, and

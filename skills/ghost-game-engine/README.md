@@ -10,7 +10,7 @@ engine, and not a package. Every entry is a written instruction file at
    [../HOW-TO-USE.md](../HOW-TO-USE.md) first: it explains how to find, read and
    apply only the skills that match the task.
 2. Open **only** the `SKILL.md` files whose "when to use it" line matches the
-   task in front of you. Do not load all 25.
+   task in front of you. Do not load all 28.
 3. Read the target game repository's own instructions (`AGENTS.md`, `README`,
    its checks) before choosing an engine. If they conflict with these skills,
    say so and follow the target repository; report the conflict.
@@ -22,7 +22,7 @@ These are repository instructions. They are **not** registered Ghost Chat
 Skills and **not** globally loaded agent capabilities. An agent sees them only
 when this repository (or a Project holding it) is chosen for the session.
 
-## The 25 skills
+## The 28 skills
 
 | # | Skill | File | Use it when |
 | --- | --- | --- | --- |
@@ -51,9 +51,15 @@ when this repository (or a Project holding it) is chosen for the session.
 | 23 | Motion interface animation | [motion-ui/SKILL.md](motion-ui/SKILL.md) | menus, screens and HUD motion in a React/Vue app, with reduced motion |
 | 24 | Anime.js timelines and titles | [animejs-motion/SKILL.md](animejs-motion/SKILL.md) | title screens, staggered entrances, SVG line drawing, sequenced intros |
 | 25 | tsParticles backgrounds and confetti | [tsparticles/SKILL.md](tsparticles/SKILL.md) | ambient particles, snow or embers, a confetti burst on a win |
+| 26 | Game loop contract | [game-loop-contract/SKILL.md](game-loop-contract/SKILL.md) | every browser game: screens, button words, `window.game`, pause, restart, save |
+| 27 | Game genres | [game-genres/SKILL.md](game-genres/SKILL.md) | a genre named (runner, platformer, match-3, word, tower defense, idle, deckbuilder, racing, rhythm...) |
+| 28 | Art styles | [art-styles/SKILL.md](art-styles/SKILL.md) | a look named (low poly, voxel, toon, pixel art, neon, isometric, cozy, 1-bit...) |
 
 The machine-readable list is [manifest.json](manifest.json): stable id, path,
 description, tags, engines, required environment, external references.
+
+New browser game? Follow the golden path in [../INDEX.md](../INDEX.md):
+planning, genre, style, engine, loop contract, engine skill, testing.
 
 ## Engine-selection rules
 
@@ -80,6 +86,10 @@ description, tags, engines, required environment, external references.
   prerequisites. An agent cannot drive a desktop application's UI; it can write
   files and project settings, and the human runs the editor.
 - Never add a paid service or external dependency without saying why.
+- 3D browser game with no engine chosen: start from `GhostChatDev/ghost-game-template`. It already has the
+  `game-loop-contract` screens, `window.game` and 10 browser checks; its `AGENTS.md` wins over `threejs-3d`
+  where they differ (fixed timestep, import map instead of `package.json`, no shadows by default).
+- Every game, any engine: `game-loop-contract`. Genre and look: `game-genres` and `art-styles`.
 
 ## Adoption elsewhere
 

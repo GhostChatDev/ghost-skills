@@ -8,7 +8,7 @@ This Project shares a game-development skill library. Before you answer or write
 any code:
 
 1. Read `skills/INDEX.md`. Then read `skills/ghost-game-engine/README.md`, which
-   lists all 20 game skills with the folder and when to use each one.
+   lists all 28 game skills with the folder and when to use each one.
 2. Read the full text of the skills that match the task. Reading is not the same
    as applying: apply only the ones that match, and say which ones you used.
 3. Follow every skill that matches the task. If I name a skill, follow that one
@@ -17,6 +17,11 @@ any code:
    shorter.
 5. Never invent a skill that is not in `skills/ghost-game-engine/`. If I name one
    that is not here, say so and ask me for its real text.
+
+For a new browser game, follow the golden path in `skills/INDEX.md`: planning,
+genre (`game-genres`), look (`art-styles`), engine, `game-loop-contract`, the
+engine skill, then `web-game-testing`. Build original games: a genre is free to
+use, a named game's characters, levels and art are not.
 
 If these files are not available to you, say so plainly. Do not pretend the
 skills were loaded.
