@@ -252,4 +252,6 @@ were checked against `three@0.187.0`.
 
 - A style built from code shapes cannot match hand-made art; say plainly which
   simpler version was built.
+- Models made in Blender instead of code are external assets: see
+  `asset-pipeline-and-licensing`, step 9.
 - Glow without post-processing is an approximation.

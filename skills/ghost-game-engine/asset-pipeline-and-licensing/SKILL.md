@@ -38,6 +38,11 @@ record of where each file came from and what its licence allows.
    different and both matter.
 8. Before release, walk `CREDITS.md` against the shipped files: no uncredited
    file, no missing notice.
+9. 3D models made in Blender by an agent: follow `references/blender-pipeline/`
+   in `GhostChatDev/ghost-project-template` (an asset brief, a plain `.glb`
+   first, QA through to the app loading it). It applies only when `PRODUCT.md`
+   selects Blender asset production, and Blender does not run in Ghost Code's
+   cloud sandbox: say which steps actually ran.
 
 ## Upstream references
 
