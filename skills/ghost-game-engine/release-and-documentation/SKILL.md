@@ -34,6 +34,10 @@ no claims that were never checked.
 5. Write the known limitations plainly. Do not claim a feature that is planned but
    missing.
 6. Check the build on the target host or device, once, and say what was checked.
+   A Ghost template game is already a release: it installs to a phone and plays offline after one visit
+   (`manifest.webmanifest`, `sw.js`), GitHub Pages serves it as it is, and `node tools/package.mjs <folder>`
+   makes a zip with the engine inside for itch.io. `tests/publish.check.mjs` proves all three; run it and
+   report its lines. Change the manifest's name and colours and `icons/icon.svg` (`node tools/icons.mjs`).
 7. Tag or note the version the build came from.
 8. Do not publish secrets, keys or private URLs in the README or the build.
 
