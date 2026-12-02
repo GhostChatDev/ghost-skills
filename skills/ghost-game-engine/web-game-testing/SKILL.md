@@ -46,7 +46,11 @@ every control does something, and saved data survives a refresh.
     goal (finishes the level, holds the waves) and that a player who does nothing does not; print a balance table
     (score, lives, hits, time). `ghost-game-template-2d/tests/lib.mjs` runs one; `tests/bots/` has five examples.
     A level the bot cannot finish is a level to fix, not a check to loosen.
-12. Know what the Ghost Screenshots play test does to a game (Start by name,
+12. Run the quality check before calling a game done (`tests/quality.check.mjs` in the Ghost templates):
+    axe-core on every screen with no serious or critical violation, keyboard-only play with a visible focus ring,
+    reduced motion, the first visit's download under 1.5 MB gzip, no main-thread freeze of 250 ms or more while
+    playing, and a JS heap that stays flat over a minute of play and restarts (a leak shows up as growth).
+13. Know what the Ghost Screenshots play test does to a game (Start by name,
     10 s of Space and arrows or canvas taps, a soft-lock check): it is written
     out in `game-loop-contract`. Pass it on purpose, not by luck.
 
