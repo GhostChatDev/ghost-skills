@@ -1,3 +1,10 @@
+---
+name: multiplayer-with-colyseus
+description: "Add a real-time multiplayer room with Colyseus, server authoritative. When to use it: Real-time multiplayer with an authoritative server."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Multiplayer with Colyseus
 
 ## Purpose

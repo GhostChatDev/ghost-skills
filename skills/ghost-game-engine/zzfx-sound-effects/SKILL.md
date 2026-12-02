@@ -1,3 +1,10 @@
+---
+name: zzfx-sound-effects
+description: "Generate sound effects in code from one array, with presets, mute, volume and the browser audio rules. When to use it: Generated sound effects from one array: presets, mute, volume, no audio files."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: ZzFX generated sound effects
 
 ## Purpose

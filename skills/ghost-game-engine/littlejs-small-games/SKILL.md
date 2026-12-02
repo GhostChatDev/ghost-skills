@@ -1,3 +1,10 @@
+---
+name: littlejs-small-games
+description: "Build a compact browser game in a few files with LittleJS. When to use it: A compact, single-file browser game with tiny download size."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: LittleJS Small Games
 
 ## Purpose

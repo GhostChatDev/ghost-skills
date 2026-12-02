@@ -1,3 +1,10 @@
+---
+name: procedural-world-generation
+description: "Generate levels that are reproducible from a seed and still playable. When to use it: Generated levels, rooms, terrain or loot."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Procedural world generation
 
 ## Purpose

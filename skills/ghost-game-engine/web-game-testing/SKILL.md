@@ -1,3 +1,10 @@
+---
+name: web-game-testing
+description: "Prove a browser game builds, loads, reacts to every control and keeps saved data. When to use it: Pressing every button, checking errors and proving the game runs."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Web game testing
 
 ## Purpose

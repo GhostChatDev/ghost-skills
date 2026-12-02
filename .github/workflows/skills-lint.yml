@@ -47,8 +47,32 @@ jobs:
             if (!libReadme.includes(`](${f}/SKILL.md)`)) fail(`folder ${f}/ has no link in ${LIB}/README.md`);
             const file = `${LIB}/${f}/SKILL.md`;
             if (!existsSync(file)) { fail(`${f}/ has no SKILL.md`); continue; }
-            const text = readFileSync(file, "utf8");
-            if (!/^# Skill: /.test(text)) fail(`${file}: first line must start with "# Skill: "`);
+            const raw = readFileSync(file, "utf8");
+            // Agent Skills open standard (agentskills.io/specification): YAML frontmatter with name and description,
+            // so any agent that supports skills can find and load this one by its description.
+            const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n/);
+            if (!fmMatch) { fail(`${file}: must start with Agent Skills frontmatter (---, name:, description:, ---)`); continue; }
+            const fm = {}, meta = {};
+            let inMeta = false;
+            for (const line of fmMatch[1].split("\n")) {
+              const top = line.match(/^([a-z][a-z-]*):\s*(.*)$/), sub = line.match(/^  ([A-Za-z0-9_.-]+):\s*(.*)$/);
+              const val = (v) => { v = v.trim(); if (v.startsWith('"')) { try { return JSON.parse(v); } catch { fail(`${file}: bad quoted value ${v.slice(0, 40)}`); return ""; } } return v.replace(/^'(.*)'$/, "$1"); };
+              if (top) { inMeta = top[1] === "metadata" && top[2] === ""; if (!inMeta) fm[top[1]] = val(top[2]); else fm.metadata = meta; }
+              else if (sub && inMeta) meta[sub[1]] = val(sub[2]);
+              else if (line.trim()) fail(`${file}: frontmatter line not understood: ${line.slice(0, 60)}`);
+            }
+            const known = ["name", "description", "license", "compatibility", "metadata", "allowed-tools"];
+            for (const k of Object.keys(fm)) if (!known.includes(k)) fail(`${file}: frontmatter field "${k}" is not in the Agent Skills spec (${known.join(", ")})`);
+            const name = fm.name ?? "";
+            if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64) fail(`${file}: name "${name}" must be 1-64 lower-case letters, digits and single hyphens, not starting or ending with one`);
+            if (name !== f) fail(`${file}: name "${name}" must match its folder "${f}"`);
+            const desc = fm.description ?? "";
+            if (!desc.trim() || desc.length > 1024) fail(`${file}: description must be 1-1024 characters (is ${desc.length})`);
+            if (!/when/i.test(desc)) fail(`${file}: description should say when to use the skill (agents pick skills by it)`);
+            if (fm.compatibility !== undefined && !(fm.compatibility.length >= 1 && fm.compatibility.length <= 500)) fail(`${file}: compatibility must be 1-500 characters`);
+            const text = raw.slice(fmMatch[0].length);
+            if (text.split("\n").length > 500) fail(`${file}: over 500 lines; move detail into references/ (the spec's guidance)`);
+            if (!/^# Skill: /.test(text)) fail(`${file}: the first line after the frontmatter must start with "# Skill: "`);
             for (const h of ["## Purpose", "## When to use it", "## When not to use it", "## Steps"]) {
               if (!text.includes(`\n${h}\n`)) fail(`${file}: missing section "${h}"`);
             }
@@ -73,3 +97,12 @@ jobs:
           console.log(fails.length ? `\n${fails.length} problem(s)` : `OK: ${N} skills; manifest, INDEX.md, README tables, counts and sections agree`);
           process.exit(fails.length ? 1 : 0);
           GHOST_LINT
+      - name: add-ghost-skills.sh copies every skill (from this checkout, as a project would)
+        run: |
+          out="$RUNNER_TEMP/project"; mkdir -p "$out"
+          GHOST_SKILLS_FROM=. bash add-ghost-skills.sh "$out" --dest .claude/skills
+          n=$(find "$out/.claude/skills" -name SKILL.md | wc -l)
+          want=$(ls -d skills/ghost-game-engine/*/ | wc -l)
+          echo "copied $n of $want"; test "$n" -eq "$want"
+          head -2 "$out/.claude/skills/phaser-2d/SKILL.md" | grep -q '^name: phaser-2d$' || { echo "::error::the copy lost its header"; exit 1; }
+          if GHOST_SKILLS_FROM=. bash add-ghost-skills.sh "$out" --only no-such-skill; then echo "::error::an unknown --only name must fail"; exit 1; fi

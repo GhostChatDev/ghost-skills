@@ -1,3 +1,10 @@
+---
+name: asset-pipeline-and-licensing
+description: "Get art into the game at the right size, with its licence recorded. When to use it: Importing art, fonts or audio, and checking each licence."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Asset pipeline and licensing
 
 ## Purpose

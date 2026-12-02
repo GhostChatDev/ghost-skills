@@ -1,3 +1,10 @@
+---
+name: tilemaps-and-level-design
+description: "Design tile-based levels and load them from Tiled maps. When to use it: Building levels, tilesets and collision layers."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Tilemaps and level design
 
 ## Purpose

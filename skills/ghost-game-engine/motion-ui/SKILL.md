@@ -1,3 +1,10 @@
+---
+name: motion-ui
+description: "Animate menus, screens and the HUD in a React or Vue app, with a reduced-motion path. When to use it: Menus, screens and HUD motion in a React/Vue app, with reduced-motion support."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Motion interface animation
 
 ## Purpose

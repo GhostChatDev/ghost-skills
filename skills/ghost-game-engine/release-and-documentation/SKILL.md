@@ -1,3 +1,10 @@
+---
+name: release-and-documentation
+description: "Ship a build with a README, credits and no unchecked claims. When to use it: Writing the README, controls, credits and store facts."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Release and documentation
 
 ## Purpose

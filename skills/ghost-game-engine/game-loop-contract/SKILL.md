@@ -1,3 +1,10 @@
+---
+name: game-loop-contract
+description: "Give every browser game the same screens, button words, window.game state, pause and restart, so the same checks pass in any engine. When to use it: Every browser game: the four screens, button words, window.game, pause, restart and save that the checks rely on."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Game Loop Contract
 
 ## Purpose

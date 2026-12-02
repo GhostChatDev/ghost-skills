@@ -1,3 +1,10 @@
+---
+name: game-genres
+description: "Turn a genre (runner, platformer, match-3, word, tower defense, idle, deckbuilder, racing...) into a first build: loop, three mechanics, engine, skills, window.game fields, checks and traps. When to use it: Turning a genre (2D, 3D, puzzle, word, tower defense, idle, card, racing, rhythm...) into a first build."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Game Genres
 
 ## Purpose

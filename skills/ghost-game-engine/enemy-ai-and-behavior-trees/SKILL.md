@@ -1,3 +1,10 @@
+---
+name: enemy-ai-and-behavior-trees
+description: "Give enemies readable, testable behaviour with state machines or behaviour trees. When to use it: Enemy or NPC behaviour that needs more than a few if lines."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Enemy AI and behavior trees
 
 ## Purpose
