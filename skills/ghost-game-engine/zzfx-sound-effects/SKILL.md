@@ -99,6 +99,28 @@ plays sound, that muting plays nothing and survives a reload. An unknown effect
 name logs a console error and plays nothing: the game keeps running and the
 checks (which fail on any console error) catch the typo.
 
+### Music in a Ghost template
+
+Each template also has music: `SONG` in `src/main.js`, an original loop written as
+notes, one token per sixteenth (`"."` rests), every track the same length:
+
+```js
+const SONG = { bpm: 116, tracks: [
+  { instrument: [.55, 0, 0, .01, .14, .08, 1, 1], notes: "F2 . . . . . F3 . F2 . . . . . C3 . ..." }, // bass
+  { instrument: [.2, 0, 0, .005, .02, .18, 2, .8], notes: "F4 . A4 . C5 . ..." },                     // arpeggio
+  { instrument: [.06, 0, 0, 0, .005, .03, 4, 1], notes: ". . A7 . . . A7 . ..." },                    // hats
+] };
+const sound = createSound({ saveKey, music: SONG, effects });
+```
+
+`src/sound.js` renders it once into one buffer; notes that ring past the end wrap
+round to the start, so the loop has no seam and no gap. The music plays only while
+a run is playing (the loop's `onScreen` calls `sound.scene`), drops to a murmur
+when paused and dips under each effect. Sound and Music buttons mute each; M mutes
+both; saved. The checks require the loop to be its notated length, seamless, below
+the loudest effect, and really audible: `window.game.output` reads an analyser on
+the output. Write new music for each game; never copy a known tune.
+
 ## Steps
 
 1. List the events first: what needs a sound and how often it can fire per

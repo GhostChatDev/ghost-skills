@@ -41,7 +41,12 @@ every control does something, and saved data survives a refresh.
 10. For each rule you add, add a break case: remove the rule in a copy of the
     game and prove its check goes red (`ghost-game-template/tests/break.check.mjs`
     does this). A check that never fails proves nothing.
-11. Know what the Ghost Screenshots play test does to a game (Start by name,
+11. Add a playtest bot: a function that reads `window.game` and presses real keys, called by the game before every
+    fixed step (`globalThis.ghostBot?.()`), so it plays the same on a slow CI machine. Require that it reaches the
+    goal (finishes the level, holds the waves) and that a player who does nothing does not; print a balance table
+    (score, lives, hits, time). `ghost-game-template-2d/tests/lib.mjs` runs one; `tests/bots/` has five examples.
+    A level the bot cannot finish is a level to fix, not a check to loosen.
+12. Know what the Ghost Screenshots play test does to a game (Start by name,
     10 s of Space and arrows or canvas taps, a soft-lock check): it is written
     out in `game-loop-contract`. Pass it on purpose, not by luck.
 

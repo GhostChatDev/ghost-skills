@@ -83,7 +83,8 @@ other engine.
    **Sound** button on the title and pause screens plus the **M** key mute it,
    the choice is saved, and a hidden tab silences it. Every Ghost template ships
    this as `src/sound.js` (ZzFX effects, no audio files) with `window.game.muted`,
-   `.sounds` (effects played) and `.soundLevels` for the checks; see
+   `.sounds` (effects played) and `.soundLevels` for the checks, plus music that
+   plays only while playing (a **Music** button; M mutes both); see
    `zzfx-sound-effects`. The Sound button is not a Start button: keep "Play"
    first on the title screen.
 

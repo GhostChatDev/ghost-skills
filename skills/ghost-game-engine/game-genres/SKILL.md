@@ -43,6 +43,9 @@ twist, characters, levels, art and sound.
 5. Load the skills the block lists, plus `game-loop-contract` and
    `web-game-testing` always.
 6. Add the block's `window.game` fields and write its checks.
+7. Platformer, tower defense or match-3 in 2D? Start from that folder in `GhostChatDev/ghost-game-template-2d`
+   (`platformer/`, `tower-defense/`, `match3/`): the loop, the genre's checks and a bot that plays it are already
+   there. Change the level or waves as text and the bot says whether it can still be won.
 
 ## The genres
 
