@@ -11,6 +11,10 @@ shapes to a scene, and Phaser moves them, checks collisions and reads the
 keyboard, mouse and touch for you. It is not a renderer you assemble: it is the
 whole game skeleton, so the game rules you write are small.
 
+Starting a new Phaser game? Copy `phaser/` from `GhostChatDev/ghost-game-template-2d`: Phaser 4.2.1 from a pinned
+import map, the game loop contract and 22 browser checks. Trap it documents: Phaser ignores a key event that another
+listener already cancelled (`preventDefault`), so never cancel arrow keys before Phaser sees them.
+
 ## When to use it
 
 - A 2D browser game with levels, sprites, collisions and a camera that follows

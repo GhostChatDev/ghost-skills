@@ -14,7 +14,9 @@ Same order every time, so every game comes out the same shape:
 1. `game-planning-and-scope`: the one-build brief.
 2. `game-genres`: the genre's loop, three mechanics, `window.game` fields and checks.
 3. `art-styles`: one look, one palette, one material, one light.
-4. `engine-selection`: one engine. For 3D, start from `GhostChatDev/ghost-game-template`.
+4. `engine-selection`: one engine. For 3D, start from `GhostChatDev/ghost-game-template`; for 2D, copy `phaser/` or
+   `littlejs/` from `GhostChatDev/ghost-game-template-2d`. All three already follow the game loop contract and have
+   browser checks.
 5. `game-loop-contract`: title / playing / paused / over, before any gameplay.
 6. The engine skill (`phaser-2d`, `littlejs-small-games`, `threejs-3d`, `pixijs-rendering`), then only the
    feature skills the genre block names (sound, AI, tilemaps...).
