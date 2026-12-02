@@ -5,6 +5,10 @@
 Ship a tiny browser game fast: one page, one script, no build step, a few
 hundred lines that run anywhere.
 
+Starting a new LittleJS game? Copy `littlejs/` from `GhostChatDev/ghost-game-template-2d`: LittleJS 1.31.2 from a
+pinned import map, the game loop contract and 22 browser checks. Trap it documents: LittleJS cancels Tab and Space by
+default, which stops keyboard players reaching HTML buttons; call `setInputPreventDefault(false)`.
+
 ## When to use it
 
 - A jam-size game, a prototype or one mechanic in one screen.

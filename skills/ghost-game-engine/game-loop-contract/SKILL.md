@@ -196,8 +196,11 @@ No library, no dependency. Works with any engine.
 
 ## Known limitations
 
-- The Ghost Screenshots facts above were read on 2026-12-01 from one copy of
-  the workflow. Copies in other repositories differ; read the one in the target
+- The Ghost Screenshots facts above were read on 2026-12-01 from the newest copy
+  of the workflow. On 2026-12-02 every GhostChatDev repository was brought to that
+  same copy; Ghost Code can update it later, so read the one in the target
   repository before relying on a detail.
+- Ready-made examples of this contract: `ghost-game-template` (three.js),
+  `ghost-game-template-2d` (Phaser, LittleJS) and `ghost-blender-lab` `play.html`.
 - The contract proves the game can be started, paused, ended and restarted. It
   does not prove it is fun.

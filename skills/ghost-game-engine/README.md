@@ -89,6 +89,10 @@ planning, genre, style, engine, loop contract, engine skill, testing.
 - 3D browser game with no engine chosen: start from `GhostChatDev/ghost-game-template`. It already has the
   `game-loop-contract` screens, `window.game` and 10 browser checks; its `AGENTS.md` wins over `threejs-3d`
   where they differ (fixed timestep, import map instead of `package.json`, no shadows by default).
+- 2D browser game with no engine chosen: copy `phaser/` (Phaser 4.2.1) or `littlejs/` (LittleJS 1.31.2) from
+  `GhostChatDev/ghost-game-template-2d`; each has the contract, a pinned import map and 22 browser checks.
+- 3D models made in Blender in a game: `GhostChatDev/ghost-blender-lab` `play.html` loads a level and props from
+  `.glb` files and uses the level's spawn, goal and prop markers; `tools/check_play.mjs` proves it can be won.
 - Every game, any engine: `game-loop-contract`. Genre and look: `game-genres` and `art-styles`.
 
 ## Adoption elsewhere
