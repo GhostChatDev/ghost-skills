@@ -2,8 +2,8 @@
 
 Two ways: run the script (all or some skills), or download the files by hand.
 Everything below is copied from **`GhostChatDev/ghost-skills`, branch `main`** —
-the files are already merged there (each URL below answered `200` when checked
-on 2026-11-25).
+the script reads the list of skills from `manifest.json`, so it always copies
+the current set (28 skills when checked on 2026-12-02).
 
 ---
 
@@ -14,15 +14,15 @@ Download `add-ghost-skills.sh`, then:
 ```bash
 chmod +x add-ghost-skills.sh
 
-# every skill in the manifest (25), into ~/code/my-game
+# every skill in the manifest, into ~/code/my-game
 ./add-ghost-skills.sh ~/code/my-game
 
 # only the seven library skills
 ./add-ghost-skills.sh ~/code/my-game \
   --only phaser-2d,zzfx-sound-effects,tonejs-music,motion-ui,animejs-motion,threejs-3d,tsparticles
 
-# copy from another branch (e.g. a pull request's version)
-./add-ghost-skills.sh . --ref ghost-code/work-only-in-the-selected-repository-gho-mwwa7nvd
+# copy from a tag or branch instead of main
+./add-ghost-skills.sh . --ref <tag-or-branch>
 ```
 
 It writes into `<your project>/skills/ghost-game-engine/`:
@@ -38,17 +38,15 @@ skills/ghost-game-engine/
   animejs-motion/SKILL.md
   threejs-3d/SKILL.md
   tsparticles/SKILL.md
-  ... (18 more if you copy all)
+  ... (21 more if you copy all)
 ```
 
 The script lists the skill paths from `manifest.json`, so it stays correct when
 the library grows. It stops with an error and a non-zero exit on a bad `--ref`
 or an unknown `--only` name.
 
-**What I ran (in a sandbox, against `main`):** default run copied **25** `SKILL.md`
-files; `--only` with the seven copied exactly **7**; `--ref no-such-branch-xyz`
-printed `FAIL manifest.json — check the --ref name` and exited 1; `--only nope`
-printed `Nothing copied` and exited 1.
+**Checked on 2026-12-02 against `main`:** the default run copied all **28** `SKILL.md`
+files; `--only nope` printed `Nothing copied` and exited 1.
 
 ---
 
@@ -61,13 +59,34 @@ path shown. Put each one inside a `SKILL.md` file in that folder.
 |---|---|
 | `skills/ghost-game-engine/README.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/README.md |
 | `skills/ghost-game-engine/manifest.json` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/manifest.json |
-| `phaser-2d/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/phaser-2d/SKILL.md |
-| `zzfx-sound-effects/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/zzfx-sound-effects/SKILL.md |
-| `tonejs-music/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/tonejs-music/SKILL.md |
-| `motion-ui/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/motion-ui/SKILL.md |
+| `animation-and-game-feel/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/animation-and-game-feel/SKILL.md |
 | `animejs-motion/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/animejs-motion/SKILL.md |
+| `art-styles/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/art-styles/SKILL.md |
+| `asset-pipeline-and-licensing/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/asset-pipeline-and-licensing/SKILL.md |
+| `dialogue-and-narrative/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/dialogue-and-narrative/SKILL.md |
+| `enemy-ai-and-behavior-trees/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/enemy-ai-and-behavior-trees/SKILL.md |
+| `engine-selection/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/engine-selection/SKILL.md |
+| `game-genres/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/game-genres/SKILL.md |
+| `game-loop-contract/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/game-loop-contract/SKILL.md |
+| `game-planning-and-scope/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/game-planning-and-scope/SKILL.md |
+| `littlejs-small-games/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/littlejs-small-games/SKILL.md |
+| `motion-ui/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/motion-ui/SKILL.md |
+| `multiplayer-with-colyseus/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/multiplayer-with-colyseus/SKILL.md |
+| `music-and-audio-playback/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/music-and-audio-playback/SKILL.md |
+| `performance-and-accessibility/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/performance-and-accessibility/SKILL.md |
+| `phaser-2d/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/phaser-2d/SKILL.md |
+| `pixijs-rendering/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/pixijs-rendering/SKILL.md |
+| `procedural-world-generation/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/procedural-world-generation/SKILL.md |
+| `release-and-documentation/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/release-and-documentation/SKILL.md |
+| `retro-sound-effects/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/retro-sound-effects/SKILL.md |
 | `threejs-3d/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/threejs-3d/SKILL.md |
+| `tilemaps-and-level-design/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/tilemaps-and-level-design/SKILL.md |
+| `tonejs-music/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/tonejs-music/SKILL.md |
 | `tsparticles/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/tsparticles/SKILL.md |
+| `turn-based-with-boardgameio/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/turn-based-with-boardgameio/SKILL.md |
+| `unity-and-desktop-tool-boundaries/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/unity-and-desktop-tool-boundaries/SKILL.md |
+| `web-game-testing/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/web-game-testing/SKILL.md |
+| `zzfx-sound-effects/SKILL.md` | https://raw.githubusercontent.com/GhostChatDev/ghost-skills/main/skills/ghost-game-engine/zzfx-sound-effects/SKILL.md |
 
 For the whole library in one go, download the repository zip and copy the folder:
 
@@ -105,7 +124,10 @@ replace what's there.
 
 ---
 
-## What is in each skill
+## The seven library skills
+
+The full list, with a line on when to use each, is `skills/ghost-game-engine/README.md`
+(and `skills/INDEX.md`). The library skills:
 
 | Skill | Covers | Version written in the skill |
 |---|---|---|

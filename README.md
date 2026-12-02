@@ -13,13 +13,16 @@ source code is vendored here: the skills say what to read and when.
 
 ## How to use this repo
 
-Two ways. Pick one.
+Three ways. Pick one.
 
 1. **Ghost Code:** in the `+` menu, choose this repo (`GhostChatDev/ghost-skills`)
    before your first message. The agent then reads the skills from the repo.
 2. **Ghost Chat Project:** put your chat or session inside a Project that holds
    these files, and paste the block from `PROJECT-INSTRUCTIONS.md` into the
    Project's instructions.
+3. **Your own project:** copy the skills into it with `add-ghost-skills.sh`
+   (all of them, or `--only` some); `ADD-TO-YOUR-PROJECT.md` explains it and
+   lists every file to download by hand.
 
 ## What this library can and cannot do
 
