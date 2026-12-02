@@ -79,6 +79,13 @@ other engine.
 
    Getters, not copies: the value must be live. Add fields, never rename one.
    It is debug output: the game never reads it back.
+9. **Sound, with a way out.** Sound starts only after the first tap or key, a
+   **Sound** button on the title and pause screens plus the **M** key mute it,
+   the choice is saved, and a hidden tab silences it. Every Ghost template ships
+   this as `src/sound.js` (ZzFX effects, no audio files) with `window.game.muted`,
+   `.sounds` (effects played) and `.soundLevels` for the checks; see
+   `zzfx-sound-effects`. The Sound button is not a Start button: keep "Play"
+   first on the title screen.
 
 ## What the Ghost Screenshots play test does to a game
 
@@ -184,6 +191,8 @@ function gameUpdate() {
 - [ ] Space and the arrow keys, and taps on the canvas, do something while
       playing (or are harmlessly ignored) and never throw.
 - [ ] The saved data survives a reload, and a corrupt save does not throw.
+- [ ] Sound plays in a run, M and the Sound button mute it (nothing plays), the
+      choice survives a reload, and every effect peaks well below clipping.
 
 ## Upstream references
 

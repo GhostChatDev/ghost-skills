@@ -74,6 +74,31 @@ against the table above rather than guessing, and use the official ZzFX sound
 designer (<https://killedbyapixel.github.io/ZzFX>) to hear a change before you
 write it down.
 
+## In a Ghost template: use `src/sound.js`
+
+`ghost-game-template` (three.js) and both `ghost-game-template-2d` starters
+already ship the same tested module, so do not write your own:
+
+```js
+import { createSound } from "./sound.js";      // src/zzfx.js is ZzFX 1.4.0, vendored (MIT)
+const sound = createSound({ saveKey: "mygame-sound-v1", effects: {
+  start: [, , 537, .02, .02, .22, 1, 1.59, -6.98, 4.97],   // pasted from the designer
+  coin:  [, , 1675, , .06, .24, 1, 1.82, , , 837, .06],
+} });
+sound.play("coin");                             // from the rules; false when muted or not unlocked yet
+```
+
+It builds every effect's samples once (no random pitch baked in; playback adds a
+±5 % rate wobble), plays them through one master gain (0.3), makes its own
+`AudioContext` on the first tap or key (the vendored ZzFX makes none on import),
+suspends it when the tab hides, and wires the **M** key and every
+`button[data-action="sound"]` ("Sound: on" / "Sound: off", `aria-pressed`).
+`sound.levels()` gives each effect's peak after the master gain and its length;
+the templates' checks require a peak of 0.05..0.5 and at most 1.5 s, that a run
+plays sound, that muting plays nothing and survives a reload. An unknown effect
+name logs a console error and plays nothing: the game keeps running and the
+checks (which fail on any console error) catch the typo.
+
 ## Steps
 
 1. List the events first: what needs a sound and how often it can fire per
