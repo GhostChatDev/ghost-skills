@@ -16,8 +16,9 @@ Same order every time, so every game comes out the same shape:
 3. `art-styles`: one look, one palette, one material, one light.
 4. `engine-selection`: one engine. For 3D, start from `GhostChatDev/ghost-game-template`; for 2D, copy the closest
    folder from `GhostChatDev/ghost-game-template-2d`: `platformer/`, `tower-defense/`, `match3/`, or `phaser/` /
-   `littlejs/` for anything else. All of them follow the game loop contract, have sound and music, browser checks,
-   and a playtest bot that proves the game can be won.
+   `littlejs/` for anything else, made with `node tools/new-game.mjs` (own title and save slots; a 3D copy uses
+   `node tools/rename.mjs`). All of them follow the game loop contract, have sound and music, install and offline
+   play, browser checks (contract, publish, quality), and a playtest bot that proves the game can be won.
 5. `game-loop-contract`: title / playing / paused / over, before any gameplay.
 6. The engine skill (`phaser-2d`, `littlejs-small-games`, `threejs-3d`, `pixijs-rendering`), then only the
    feature skills the genre block names (sound, AI, tilemaps...).
