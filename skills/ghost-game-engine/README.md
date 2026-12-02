@@ -87,7 +87,7 @@ planning, genre, style, engine, loop contract, engine skill, testing.
   files and project settings, and the human runs the editor.
 - Never add a paid service or external dependency without saying why.
 - 3D browser game with no engine chosen: start from `GhostChatDev/ghost-game-template`. It already has the
-  `game-loop-contract` screens, `window.game` and 10 browser checks; its `AGENTS.md` wins over `threejs-3d`
+  `game-loop-contract` screens, `window.game` and 11 browser checks; its `AGENTS.md` wins over `threejs-3d`
   where they differ (fixed timestep, import map instead of `package.json`, no shadows by default).
 - 2D browser game with no engine chosen: copy `phaser/` (Phaser 4.2.1) or `littlejs/` (LittleJS 1.31.2) from
   `GhostChatDev/ghost-game-template-2d`; each has the contract, a pinned import map and 28 browser checks (sound included).
