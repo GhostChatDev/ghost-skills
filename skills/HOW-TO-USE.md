@@ -88,6 +88,17 @@ Be explicit about this, in the answer and in any hand-off note:
 - Ghost Chat Skills (the switchable ones in the app) are a separate feature with
   their own text. Nothing here promotes itself into that list.
 
+### Agent Skills: picked up by description
+
+Every `SKILL.md` starts with the [Agent Skills](https://github.com/agentskills/agentskills) open-standard
+header: `name` (the folder name) and `description` (what it does and when to use it). Agents that support the
+standard read only these headers at startup and open a skill's body when a task matches its description. To
+use them that way, copy the folders where your agent looks for skills, for example Claude Code's project skills:
+
+```bash
+./add-ghost-skills.sh ~/code/my-game --dest .claude/skills
+```
+
 ## 6. Change a skill safely
 
 - Improve the existing file; do not create a near-duplicate folder.
@@ -95,6 +106,10 @@ Be explicit about this, in the answer and in any hand-off note:
 - Re-check the version, the licence and the links when you touch the file, and
   update the **sources checked** date. An old date is honest; a new date on old
   claims is not.
+- Keep the header valid (CI checks it against the spec): `name` equal to the folder (lower-case letters, digits,
+  single hyphens, at most 64), `description` of at most 1024 characters saying what the skill does **and when to
+  use it** (agents choose skills by that line alone), only the spec's fields (`license`, `compatibility`,
+  `metadata`, `allowed-tools`), and the body under 500 lines.
 - Add the folder to all three lists or none: `skills/INDEX.md`, the table in
   `skills/ghost-game-engine/README.md`, and
   `skills/ghost-game-engine/manifest.json`.

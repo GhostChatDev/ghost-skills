@@ -1,3 +1,10 @@
+---
+name: pixijs-rendering
+description: "Use PixiJS as a fast 2D renderer for a game whose rules you write yourself. When to use it: Custom 2D rendering; it is a renderer, not a gameplay engine."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: PixiJS rendering
 
 ## Purpose

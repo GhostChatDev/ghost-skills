@@ -26,6 +26,8 @@ that points at it.
   Ghost Chat Skills and **not** globally loaded agent capabilities. An agent
   sees them only when this repository, or a Project holding these files, is
   chosen for the session.
+- Every `SKILL.md` keeps its Agent Skills header (`name` = folder, `description` = what and when); the
+  Skills Lint workflow checks it against the open spec. A new skill gets one too.
 - No upstream source code is vendored here. A future import must keep its
   licence and notices; see `docs/repositories.md` and `docs/adoption.md`.
 

@@ -23,6 +23,12 @@ chmod +x add-ghost-skills.sh
 
 # copy from a tag or branch instead of main
 ./add-ghost-skills.sh . --ref <tag-or-branch>
+
+# straight into the folder an agent loads skills from (here Claude Code's project skills)
+./add-ghost-skills.sh ~/code/my-game --dest .claude/skills
+
+# from a local checkout of this repository instead of GitHub (offline, or testing a change)
+GHOST_SKILLS_FROM=~/code/ghost-skills ./add-ghost-skills.sh ~/code/my-game
 ```
 
 It writes into `<your project>/skills/ghost-game-engine/`:
@@ -42,8 +48,9 @@ skills/ghost-game-engine/
 ```
 
 The script lists the skill paths from `manifest.json`, so it stays correct when
-the library grows. It stops with an error and a non-zero exit on a bad `--ref`
-or an unknown `--only` name.
+the library grows. It stops with an error and a non-zero exit, saying why: a bad `--ref` (HTTP 404), GitHub rate limiting
+(HTTP 429: wait a minute) or an unknown `--only` name. Every skill carries the Agent Skills header (`name`,
+`description`), so agents that support the standard pick the right ones by themselves.
 
 **Checked on 2026-12-02 against `main`:** the default run copied all **28** `SKILL.md`
 files; `--only nope` printed `Nothing copied` and exited 1.

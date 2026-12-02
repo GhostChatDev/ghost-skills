@@ -1,3 +1,10 @@
+---
+name: animejs-motion
+description: "Build timelines, staggered entrances, SVG line drawing and animated title screens. When to use it: Title screens, staggered entrances, SVG line drawing, sequenced intros."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Anime.js Timelines and Titles
 
 ## Purpose

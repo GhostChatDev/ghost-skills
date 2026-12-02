@@ -1,3 +1,10 @@
+---
+name: engine-selection
+description: "Pick one primary engine by reading the target repo and the real requirements. When to use it: Choosing one primary engine, or deciding whether a library is even needed."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Engine Selection
 
 ## Purpose

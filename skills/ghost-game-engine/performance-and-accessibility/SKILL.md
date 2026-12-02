@@ -1,3 +1,10 @@
+---
+name: performance-and-accessibility
+description: "Keep frame time inside budget and keep the game usable without colour or sound. When to use it: Frame budget, load size, input alternatives and readable UI."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Performance and accessibility
 
 ## Purpose

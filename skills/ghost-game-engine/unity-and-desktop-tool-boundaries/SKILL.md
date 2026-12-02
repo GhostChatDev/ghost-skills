@@ -1,3 +1,10 @@
+---
+name: unity-and-desktop-tool-boundaries
+description: "Say what an agent can do with Unity and desktop art tools, and what a person must do. When to use it: Unity, desktop editors and build actions: what needs what environment."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Unity and desktop tool boundaries
 
 ## Purpose

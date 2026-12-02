@@ -1,3 +1,10 @@
+---
+name: turn-based-with-boardgameio
+description: "Build a turn-based board game with boardgame.io state and moves. When to use it: Turn-based games with defined moves and phases."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Turn-based with boardgame.io
 
 ## Purpose

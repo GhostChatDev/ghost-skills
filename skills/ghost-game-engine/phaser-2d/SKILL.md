@@ -1,3 +1,10 @@
+---
+name: phaser-2d
+description: "Build a 2D browser game with Phaser scenes, sprites, physics and input. When to use it: A fuller 2D browser game with scenes, physics and sprites."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Phaser 2D
 
 ## Purpose

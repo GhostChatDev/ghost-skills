@@ -1,3 +1,10 @@
+---
+name: music-and-audio-playback
+description: "Play music and sound with Howler.js, including the browser autoplay rules. When to use it: Playing music and mixing sound in the browser."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Music and audio playback
 
 ## Purpose

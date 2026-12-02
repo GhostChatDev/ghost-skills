@@ -1,3 +1,10 @@
+---
+name: animation-and-game-feel
+description: "Make movement and feedback feel good: easing, squash, hit pause, screenshake. When to use it: Making movement, hits and feedback feel right."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Animation and game feel
 
 ## Purpose

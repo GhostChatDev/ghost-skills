@@ -1,3 +1,10 @@
+---
+name: tsparticles
+description: "Add ambient particles, weather or confetti with a particle-count limit and a cleanup path. When to use it: Ambient backgrounds, weather, confetti — with a particle-count limit."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: tsParticles Backgrounds and Confetti
 
 ## Purpose

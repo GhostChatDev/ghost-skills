@@ -1,3 +1,10 @@
+---
+name: threejs-3d
+description: "Render and run a 3D browser game with three.js, adding game systems explicitly. When to use it: 3D rendering; game systems still have to be planned and written."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Three.js 3D
 
 ## Purpose

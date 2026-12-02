@@ -1,3 +1,10 @@
+---
+name: retro-sound-effects
+description: "Make small retro sound effects and keep them legal and lightweight. When to use it: Generating small chiptune-style sound effects."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Retro sound effects
 
 ## Purpose

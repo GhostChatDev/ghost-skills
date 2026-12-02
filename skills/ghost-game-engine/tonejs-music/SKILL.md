@@ -1,3 +1,10 @@
+---
+name: tonejs-music
+description: "Write music and loops in code with a transport, synths, effects and scheduling. When to use it: Music and loops written in code with a transport, synths and scheduling."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Tone.js generated music and audio
 
 ## Purpose

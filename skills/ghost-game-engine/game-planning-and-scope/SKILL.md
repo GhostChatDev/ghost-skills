@@ -1,3 +1,10 @@
+---
+name: game-planning-and-scope
+description: "Turn a game idea into a one-build brief with scope, mechanics and a done check. When to use it: Before any game work: define the one loop, the scope and what is left for later."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Game Planning and Scope
 
 ## Purpose

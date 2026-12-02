@@ -1,3 +1,10 @@
+---
+name: dialogue-and-narrative
+description: "Write and load branching dialogue without hard-coding it in the game loop. When to use it: Branching dialogue, quest text or narrative scripting."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Dialogue and narrative
 
 ## Purpose

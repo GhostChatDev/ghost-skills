@@ -1,3 +1,10 @@
+---
+name: art-styles
+description: "Build one consistent look in code: low poly, voxel, toon, pixel art, flat, neon, isometric, clay, cozy, dark, 1-bit, paper. When to use it: Building one consistent look in code: low poly, voxel, toon, pixel art, neon, isometric and more."
+license: MIT
+metadata:
+  library: ghost-game-engine
+---
 # Skill: Art Styles
 
 ## Purpose
