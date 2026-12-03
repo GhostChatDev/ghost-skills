@@ -22,6 +22,18 @@ change.
 - [ ] Every folder named in an index exists, and every folder is in an index.
 - [ ] No rules were invented for a skill whose text has not arrived.
 
+## The Ghost Inspect pack
+
+- [ ] `skills/ghost-inspect/manifest.json` parses, and every `path` in it exists.
+- [ ] Each of the five `SKILL.md` files has `name` equal to its folder and to its
+      manifest id, and a `description` of 1-1024 characters.
+- [ ] Every relative Markdown link inside `skills/ghost-inspect/` resolves.
+- [ ] The pack still claims no analysis engine, CLI, MCP server or sandbox, and no
+      model was tested against it.
+- [ ] The worked example is still marked synthetic and describes no real software.
+- [ ] `add-ghost-skills.sh` still copies the game library only; the pack is copied
+      by hand, as `ADD-TO-YOUR-PROJECT.md` says.
+
 ## The rest of the repository
 
 - [ ] `AGENTS.md` still says: read `skills/INDEX.md` first, follow every

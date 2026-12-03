@@ -25,3 +25,8 @@ use, a named game's characters, levels and art are not.
 
 If these files are not available to you, say so plainly. Do not pretend the
 skills were loaded.
+
+A separate investigation pack lives in `skills/ghost-inspect/`. When I ask you
+to study how some existing software works, read `skills/ghost-inspect/README.md`
+and follow those five skills in order. That pack needs files or tools you
+actually have; it cannot inspect anything by itself. It is not a game skill.

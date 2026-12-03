@@ -100,3 +100,19 @@ Read from the branch on 2026-11-25, not from memory:
   `not read` (Yarn Spinner, fluid-behavior-tree, ProceduralToolkit, LitMotion
   branch, game-ci/unity-builder) say so in the file and in the skills that use
   them.
+
+## Ghost Inspect pack (`skills/ghost-inspect/`)
+
+- Every file of the pack was read after writing it: `README.md`, the five
+  `SKILL.md` files, the three files in `references/`, the five in `templates/`,
+  `examples/synthetic-walkthrough.md` and `manifest.json`.
+- The two upstream sources were read on 2026-12-03 from the build sandbox with
+  `curl`; what answered, what did not, and the facts taken are in
+  `docs/ghost-inspect-research.md`. `agentskills.io` and `rea.tools` did not
+  resolve from the sandbox, so the specification was read from its source file in
+  the `agentskills/agentskills` repository instead, and REA's own docs were not
+  read at all. REA is not installed and is not a dependency.
+- No model was run against the pack, and no claim of cross-model compatibility
+  is made anywhere in it.
+- The pack is Markdown and JSON only; no script, dependency, workflow or
+  installer change came with it.
