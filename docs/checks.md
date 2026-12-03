@@ -22,6 +22,18 @@ change.
 - [ ] Every folder named in an index exists, and every folder is in an index.
 - [ ] No rules were invented for a skill whose text has not arrived.
 
+## The Ghost Inspect pack
+
+- [ ] `skills/ghost-inspect/manifest.json` parses, and every `path` in it exists.
+- [ ] Each of the five `SKILL.md` files has `name` equal to its folder and to its
+      manifest id, and a `description` of 1-1024 characters.
+- [ ] Every relative Markdown link inside `skills/ghost-inspect/` resolves.
+- [ ] The pack still claims no analysis engine, CLI, MCP server or sandbox, and no
+      model was tested against it.
+- [ ] The worked example is still marked synthetic and describes no real software.
+- [ ] `add-ghost-skills.sh` still copies the game library only; the pack is copied
+      by hand, as `ADD-TO-YOUR-PROJECT.md` says.
+
 ## The rest of the repository
 
 - [ ] `AGENTS.md` still says: read `skills/INDEX.md` first, follow every
@@ -34,18 +46,18 @@ change.
 - [ ] No secrets, keys, tokens or real personal details anywhere.
 - [ ] Markdown and JSON only: no `package.json`, no `.html`, no `.js`, `.mjs`,
       `.cjs`, `.ts`, `.jsx`, `.tsx`, `.css`, `.py`, `.rb`, `.go`, no website.
-      The Ghost Screenshots check reads every commit: if it finds any file with
-      one of those extensions (looked for up to 5 folders deep, `.github`
-      skipped), it serves the folder as a website and fails with `FAIL: no
-      index.html found`. So a validator script cannot live in this repository,
-      whatever language it is written in. That is why the checks here are a
-      checklist instead of a script.
+      So a validator script cannot live in this repository, whatever language it
+      is written in, and the checks here stay a checklist instead of a script.
+      (The Ghost Screenshots workflow that used to enforce this by failing with
+      `FAIL: no index.html found` was removed on 2026-12-03, commit `06d9fff`,
+      because a documents repository has nothing to photograph. The rule stands:
+      adding a script of any kind is still out of scope.)
 
 ## The automatic part (since 2026-12-01)
 
-`.github/workflows/skills-lint.yml` runs on every push. Its script is written
-inside the YAML, so no `.mjs` file exists in the repository and the Ghost
-Screenshots check still sees a docs-only repo. It fails when:
+Two workflows run on every push: `.github/workflows/skills-lint.yml` and
+`.github/workflows/workflow-security.yml`. The Skills Lint script is written
+inside the YAML, so no `.mjs` file exists in the repository. It fails when:
 
 - `manifest.json` does not parse, misses a field, has a duplicate id, or a
   `path` that does not exist;

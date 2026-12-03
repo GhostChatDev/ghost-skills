@@ -55,19 +55,30 @@ Plain record. If it is not listed here as run, it was not run.
 - **No human reviewed the skill text.** The rules are the person's own words.
 - **No agent was run against this library.** Nothing proves an agent obeys
   `AGENTS.md` yet.
-- **No automated check runs on this repository.** See below.
+- **The automatic check is Skills Lint** (`.github/workflows/skills-lint.yml`)
+  plus Workflow Security. It checks structure and metadata, not meaning: the
+  plain-words, licence and no-invented-rules items in `docs/checks.md` are still
+  done by reading.
 
 ## This library has no code, so no code check runs
 
 The person asked for Markdown only: no app, no website, no `package.json`.
 `docs/checks.md` is the manual checklist for that reason.
 
-This repository has `.github/workflows/ghost-screenshots.yml`, which Ghost Code
-writes and keeps for web apps. Its first step sorts a commit into three kinds:
+This repository used to carry `.github/workflows/ghost-screenshots.yml`, which
+Ghost Code writes and keeps for web apps. Its first step sorted a commit into
+three kinds:
 
 - asks for a real browser (an app or page): `package.json`, or database changes
 - a page to serve: `index.html`, or any `.html` / `.js` / `.mjs` / `.css` file
 - documents only: nothing above, so nothing to photograph and the check passes
+
+**Removed on 2026-12-03** (commit `06d9fff`, approved by the person): this is a
+documents repository with nothing to photograph, so the workflow was deleted
+from the branch rather than kept as a passing no-op. The checks that still run
+on every commit are **Skills Lint** and **Workflow Security**; both are listed
+in `docs/checks.md`. The history below is kept because it explains why no script
+of any kind may be added here.
 
 A `.mjs` file here (a validation script) made this repository look like a
 website. The check then served it, found no `index.html`, and failed with
@@ -100,3 +111,27 @@ Read from the branch on 2026-11-25, not from memory:
   `not read` (Yarn Spinner, fluid-behavior-tree, ProceduralToolkit, LitMotion
   branch, game-ci/unity-builder) say so in the file and in the skills that use
   them.
+
+## Ghost Inspect pack (`skills/ghost-inspect/`)
+
+- Every file of the pack was read after writing it: `README.md`, the five
+  `SKILL.md` files, the three files in `references/`, the five in `templates/`,
+  `examples/synthetic-walkthrough.md` and `manifest.json`.
+- The two upstream sources were read on 2026-12-03 from the build sandbox with
+  `curl`; what answered, what did not, and the facts taken are in
+  `docs/ghost-inspect-research.md`. `agentskills.io` and `rea.tools` did not
+  resolve from the sandbox, so the specification was read from its source file in
+  the `agentskills/agentskills` repository instead, and REA's own docs were not
+  read at all. REA is not installed and is not a dependency.
+- No model was run against the pack, and no claim of cross-model compatibility
+  is made anywhere in it.
+- The pack is Markdown and JSON only; no script, dependency, workflow or
+  installer change came with it.
+- Structure was checked once, by hand, in the build sandbox with a throwaway
+  `python3` command (no file added, nothing installed). Result on 2026-12-03:
+  every `.json` file parses; every `path` in `manifest.json` exists; every
+  relative link in the pack's Markdown resolves; each `SKILL.md` has frontmatter
+  whose `name` equals its folder and a `description`. That was a manual command,
+  not a repository check. The checks that run on every commit are Skills Lint and
+  Workflow Security; neither reads the pack's links or manifest.
+- Not run: any model against the pack, any inspection tool, any REA install.

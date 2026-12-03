@@ -1,0 +1,76 @@
+{
+  "library": "ghost-inspect",
+  "library_version": "0.1.0",
+  "description": "Portable skills for investigating authorised software, recording evidence and planning an original implementation. Markdown and JSON only.",
+  "status": "draft, in a pull request, not merged",
+  "research_record": "../../docs/ghost-inspect-research.md",
+  "brief": "../../docs/plans/ghost-inspect-skills-brief.md",
+  "operating_modes": ["evidence-only", "tool-assisted", "autonomous"],
+  "skills": [
+    {
+      "id": "target-router",
+      "path": "target-router/SKILL.md",
+      "step": 1,
+      "description": "Fix the question, target, authorisation, operating mode and method before any inspection.",
+      "tags": ["investigation", "scoping", "authorisation", "tool-check"],
+      "requires": [],
+      "references": ["references/safety-boundaries.md", "references/tool-capabilities.md", "templates/investigation-brief.md"]
+    },
+    {
+      "id": "feature-investigator",
+      "path": "feature-investigator/SKILL.md",
+      "step": 2,
+      "description": "Trace one bounded feature and write evidence records.",
+      "tags": ["investigation", "evidence", "feature"],
+      "requires": ["a filled investigation brief"],
+      "references": ["references/evidence-format.md", "references/safety-boundaries.md", "templates/evidence-record.md"]
+    },
+    {
+      "id": "evidence-reporter",
+      "path": "evidence-reporter/SKILL.md",
+      "step": 3,
+      "description": "Turn evidence records into a report that separates observations, inferences and unknowns, with redaction.",
+      "tags": ["report", "evidence", "redaction"],
+      "requires": ["evidence records"],
+      "references": ["references/evidence-format.md", "references/safety-boundaries.md", "templates/feature-report.md"]
+    },
+    {
+      "id": "implementation-planner",
+      "path": "implementation-planner/SKILL.md",
+      "step": 4,
+      "description": "Plan an original build from supported behaviour: requirements, choices, acceptance criteria, tasks.",
+      "tags": ["planning", "handoff", "originality"],
+      "requires": ["a feature report"],
+      "references": ["templates/implementation-handoff.md"]
+    },
+    {
+      "id": "verification-reviewer",
+      "path": "verification-reviewer/SKILL.md",
+      "step": 5,
+      "description": "Compare requirements with checks that actually ran: passed, failed, not run or blocked.",
+      "tags": ["verification", "testing", "review"],
+      "requires": ["an implementation handoff", "something built to check"],
+      "references": ["templates/verification-report.md"]
+    }
+  ],
+  "references": [
+    "references/evidence-format.md",
+    "references/safety-boundaries.md",
+    "references/tool-capabilities.md"
+  ],
+  "templates": [
+    "templates/investigation-brief.md",
+    "templates/evidence-record.md",
+    "templates/feature-report.md",
+    "templates/implementation-handoff.md",
+    "templates/verification-report.md"
+  ],
+  "examples": ["examples/synthetic-walkthrough.md"],
+  "not_included": [
+    "installer support",
+    "analysis engine, CLI or MCP server",
+    "sandbox or permission enforcement",
+    "evidence database",
+    "model compatibility tests"
+  ]
+}
