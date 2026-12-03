@@ -127,3 +127,11 @@ Read from the branch on 2026-11-25, not from memory:
   is made anywhere in it.
 - The pack is Markdown and JSON only; no script, dependency, workflow or
   installer change came with it.
+- Structure was checked once, by hand, in the build sandbox with a throwaway
+  `python3` command (no file added, nothing installed). Result on 2026-12-03:
+  every `.json` file parses; every `path` in `manifest.json` exists; every
+  relative link in the pack's Markdown resolves; each `SKILL.md` has frontmatter
+  whose `name` equals its folder and a `description`. That was a manual command,
+  not a repository check. The checks that run on every commit are Skills Lint and
+  Workflow Security; neither reads the pack's links or manifest.
+- Not run: any model against the pack, any inspection tool, any REA install.
