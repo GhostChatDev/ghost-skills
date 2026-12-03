@@ -57,6 +57,21 @@ Every skill lives in `skills/ghost-game-engine/<folder>/SKILL.md`.
 | Game Genres | `game-genres/` | Turning a genre (2D, 3D, puzzle, word, tower defense, idle, card, racing, rhythm...) into a first build. | ready |
 | Art Styles | `art-styles/` | Building one consistent look in code: low poly, voxel, toon, pixel art, neon, isometric and more. | ready |
 
+## Ghost Inspect (investigation skills)
+
+A separate pack, not game skills. Read `skills/ghost-inspect/README.md` first, then
+use the skills in order, and stop after any step that answers the question. Its machine-readable
+list is `skills/ghost-inspect/manifest.json`. It cannot inspect anything by
+itself: it needs a host that supplies files or tools.
+
+| Skill | Folder | When to use it | Status |
+| --- | --- | --- | --- |
+| Target Router | `ghost-inspect/target-router/` | Start of any investigation: fix the question, target, authorisation, mode and method. | ready |
+| Feature Investigator | `ghost-inspect/feature-investigator/` | Trace one bounded feature and write evidence records. | ready |
+| Evidence Reporter | `ghost-inspect/evidence-reporter/` | Turn evidence records into a report: observations, inferences, unknowns. | ready |
+| Implementation Planner | `ghost-inspect/implementation-planner/` | Plan your own original build from supported behaviour. | ready |
+| Verification Reviewer | `ghost-inspect/verification-reviewer/` | Report which checks passed, failed, did not run or were blocked. | ready |
+
 `ready` means the rules are written in full. To add a skill, add a folder with a
 `SKILL.md`, add its row here and to `skills/ghost-game-engine/manifest.json`, and
 set the status to `ready`. Do not invent rules for a skill that has no text.

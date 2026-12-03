@@ -22,6 +22,14 @@ It is not about running that repository's code.
    it comes from a verified source.
 7. **Run the checklist in `docs/checks.md`.** Every item must hold.
 
+## Ghost Inspect pack
+
+`skills/ghost-inspect/` follows the same rules. Its sources and what was read are
+in `docs/ghost-inspect-research.md`. It has its own `manifest.json`. A new skill there
+needs a folder with `SKILL.md`, a row in `skills/INDEX.md`, an entry in
+`skills/ghost-inspect/manifest.json` and a line in `skills/ghost-inspect/README.md`.
+`add-ghost-skills.sh` does not copy it; adoption is by hand (see `ADD-TO-YOUR-PROJECT.md`).
+
 ## Rules
 
 - **Never copy code or commands that run on their own.** Rules and guidance

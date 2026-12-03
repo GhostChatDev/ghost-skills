@@ -8,6 +8,11 @@ when to use it. `skills/ghost-game-engine/README.md` is the game-side index and
 `skills/ghost-game-engine/manifest.json` is the machine-readable list of every
 skill, its path, tags, engines and upstream references.
 
+A second, separate pack lives in `skills/ghost-inspect/`: five portable skills for
+investigating software you are allowed to study, recording evidence and planning an
+original build. It is not a game pack and it has no analysis engine; see
+`skills/ghost-inspect/README.md`.
+
 Markdown and JSON only. No app, no game engine code, no packages. No upstream
 source code is vendored here: the skills say what to read and when.
 

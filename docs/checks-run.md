@@ -44,6 +44,23 @@ do not hold.
 `jonnyreeves/yarn-bound` answered **404** and is recorded as such. It is named in
 no skill.
 
+## Ghost Inspect pack (`skills/ghost-inspect/`)
+
+Run in a sandbox with Node (no new dependencies, no files added to the repository):
+
+- `skills/ghost-inspect/manifest.json` and `skills/ghost-game-engine/manifest.json`
+  parsed with `JSON.parse`: both valid.
+- Every path in the Ghost Inspect manifest (5 skills, references, templates, example)
+  exists on disk.
+- The 5 `SKILL.md` files each have `name` equal to the folder and to the manifest id,
+  and a `description` under 1024 characters.
+- 38 relative Markdown links across the pack, the research record, the indexes and the
+  adoption docs resolve to existing files: 0 broken.
+- No file added or changed outside Markdown and JSON.
+
+Not an automated test: the existing Skills Lint workflow covers the game skills only. It
+does not read the Ghost Inspect pack. No model was run against the pack.
+
 ## Not verified
 
 - No agent was run end to end against these skills. `docs/checks.md` is a manual

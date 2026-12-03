@@ -105,6 +105,32 @@ cp -r ghost-skills-main/skills/ghost-game-engine ~/code/my-game/skills/
 
 ---
 
+## Ghost Inspect (investigation pack): by hand only
+
+`add-ghost-skills.sh` does not copy this pack. It was not changed, and it reads only
+`skills/ghost-game-engine/manifest.json`. Copy the folder yourself:
+
+```bash
+curl -L -o ghost-skills.zip https://github.com/GhostChatDev/ghost-skills/archive/refs/heads/main.zip
+unzip ghost-skills.zip
+cp -r ghost-skills-main/skills/ghost-inspect ~/code/my-project/skills/
+```
+
+(Until the pull request is merged, use the pull request's branch instead of `main`.)
+
+Then add to your project's `AGENTS.md` (keep what is already there):
+
+```markdown
+- For any task that studies how existing software works, read `skills/ghost-inspect/README.md`, then follow the skills in order.
+```
+
+With another model or tool: paste `README.md` and the `SKILL.md` for the step you
+are on into the chat or the tool's rules area, one skill at a time. A model that
+cannot read files or run tools can still work in evidence-only mode on text you paste.
+Nothing here grants permission to inspect anything: your host's permissions decide that.
+
+---
+
 ## Make an agent actually use them
 
 Adding the files is only half of it. An agent reads them when a file tells it to.
