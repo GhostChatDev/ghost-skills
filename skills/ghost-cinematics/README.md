@@ -5,10 +5,11 @@ game intros, product reveals, world previews and title sequences. A scene brief
 in, a directed shot sequence out, with evidence that it looks and runs right.
 Markdown and JSON only — nothing here runs by itself.
 
-**Status: step 2 is ready.** `shot-timeline` has its full rules in
-[shot-timeline/SKILL.md](shot-timeline/SKILL.md); the other three skills are
-`planned` — do not load one until its row says `ready`. The shared references
-and templates below are usable now.
+**Status: steps 2 and 3 are ready.** `shot-timeline` and `look-inspector` have
+their full rules in [shot-timeline/SKILL.md](shot-timeline/SKILL.md) and
+[look-inspector/SKILL.md](look-inspector/SKILL.md); `scene-director` and
+`render-producer` are `planned` — do not load one until its row says `ready`.
+The shared references and templates below are usable now.
 
 This is not a game pack and not an engine skill. Engine wiring stays in
 [../ghost-game-engine/threejs-3d/SKILL.md](../ghost-game-engine/threejs-3d/SKILL.md);
@@ -21,7 +22,7 @@ contract does not apply here.
 | --- | --- | --- | --- |
 | 1 | `scene-director` | planned | Turn a brief or reference image into one scene plan: subject, environment, look, light, shot count, duration, quality profile, out of scope. |
 | 2 | [`shot-timeline`](shot-timeline/SKILL.md) | ready | Build one deterministic clock and shot data: seeking to t always renders the frame t describes; shots tile the timeline with no gaps. |
-| 3 | `look-inspector` | planned | Review a running scene against its brief with screenshots and stepped motion evidence, capped at 3 looks. |
+| 3 | [`look-inspector`](look-inspector/SKILL.md) | ready | Review a running scene against its brief with screenshots and stepped motion evidence, capped at 3 looks. |
 | 4 | `render-producer` | planned | Produce reproducible frames and, where supported, a video — with an honest delivery report. |
 
 Run them in order. The machine-readable list is [manifest.json](manifest.json).
