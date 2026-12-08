@@ -185,23 +185,24 @@ function evaluate(t, seq) {
   let mixFactor = 0;             // dissolve weight of the incoming shot
   let mixFromShotId = null;      // whose frozen final frame to mix with
   const dIn = shot.transitionInDuration;
-  const kind = shot.transitionIn;
-  if (kind === "fade") {
-    if (!prev) brightness = Math.min(local / dIn, 1);           // rise at t=0
-    else if (local < dIn) brightness = local / dIn;             // rise in
-  } else if (kind === "dissolve" && local < dIn) {
+  if (shot.transitionIn === "fade" && local < dIn) {
+    brightness = local / dIn;    // rise from black (also the first shot at t=0)
+  } else if (shot.transitionIn === "dissolve" && local < dIn) {
     mixFactor = local / dIn;
     mixFromShotId = prev.id;     // outgoing shot sampled at its own end
   }
-  if (prev) {
-    const dPrev = prev.transitionInDuration;
-    if (prev.transitionOut === "fade" && dPrev > 0 &&
-        clamped >= shot.start - dPrev) {
-      brightness = Math.min(brightness, (shot.start - clamped) / dPrev);
-    }
+  // Dim the last d seconds of the OUTGOING shot at a fade boundary.
+  // d is the incoming shot's transitionInDuration (step 2), and this
+  // runs while the outgoing shot still owns t. V7 keeps the incoming
+  // rise and this dim in separate windows, so they never both apply.
+  const next = i < seq.shots.length - 1 ? seq.shots[i + 1] : null;
+  const end = shot.start + shot.duration;
+  if (next && shot.transitionOut === "fade") {
+    const d = next.transitionInDuration;
+    if (clamped > end - d) brightness = (end - clamped) / d;
   }
   const dOut = shot.transitionOutDuration;
-  if (i === seq.shots.length - 1 && shot.transitionOut === "fade" &&
+  if (!next && shot.transitionOut === "fade" &&
       dOut > 0 && clamped > seq.total - dOut) {
     brightness = (seq.total - clamped) / dOut;                  // fade to black
   }
