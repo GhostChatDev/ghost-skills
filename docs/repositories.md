@@ -78,12 +78,14 @@ pin the commit SHA (the manifest already asks for one).
 ### Added later (checked 2026-12-08)
 
 The row below comes from a `GET /repos/{owner}/{repo}` call read on
-**2026-12-08**, not the 2026-11-25 pass above. Only the fields that call
-returned are filled; the rest say `not read`.
+**2026-12-08**, not the 2026-11-25 pass above. Only the fields recorded from
+that call are filled. The call also returns stars, archived status and a
+description; those were not recorded, so their cells say `not read` — that
+means "not copied out of the answer", not "the API did not return it".
 
 | Repository | Licence (SPDX) | Archived | Default branch | Created | Last push | Stars | Language | Kind | What it is |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| michaelheina/threejs-cinematic-skill-for-agents | MIT | not read | main | 2026-12-04 | 2026-12-04 | not read | JavaScript | skill text | Agent skill for cinematic three.js scenes. Studied for ideas only by the Ghost Cinematics pack (`skills/ghost-cinematics/references/source-notes.md`); no upstream text or code is copied or vendored |
+| michaelheina/threejs-cinematic-skill-for-agents | MIT | not read | main | 2026-12-04 | 2026-12-04 | not read | JavaScript | not read | not read |
 
 Notes that change how a skill uses these rows:
 

@@ -8,7 +8,7 @@ Facts verified via the GitHub API on **2026-12-08** (recorded in
 [../../../docs/repositories.md](../../../docs/repositories.md), the only
 place licence and version claims may be copied from):
 
-- Public repository, MIT licence, JavaScript.
+- MIT licence, JavaScript.
 - Default branch `main`.
 - Created 2026-12-04, last push 2026-12-04.
 
