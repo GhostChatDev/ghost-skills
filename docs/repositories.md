@@ -79,9 +79,8 @@ pin the commit SHA (the manifest already asks for one).
 
 The row below comes from a `GET /repos/{owner}/{repo}` call read on
 **2026-12-08**, not the 2026-11-25 pass above. Only the fields recorded from
-that call are filled. The call also returns stars, archived status and a
-description; those were not recorded, so their cells say `not read` — that
-means "not copied out of the answer", not "the API did not return it".
+that call are filled; every other cell says `not read`, which means no value
+was copied out of the answer for it.
 
 | Repository | Licence (SPDX) | Archived | Default branch | Created | Last push | Stars | Language | Kind | What it is |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
