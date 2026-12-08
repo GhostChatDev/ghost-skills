@@ -75,3 +75,23 @@ itself: it needs a host that supplies files or tools.
 `ready` means the rules are written in full. To add a skill, add a folder with a
 `SKILL.md`, add its row here and to `skills/ghost-game-engine/manifest.json`, and
 set the status to `ready`. Do not invent rules for a skill that has no text.
+
+## Ghost Cinematics (cinematic scene skills)
+
+A separate pack, not game skills. Read `skills/ghost-cinematics/README.md` first,
+then use the skills in order: brief, timeline, look review, render. Its
+machine-readable list is `skills/ghost-cinematics/manifest.json`. Engine wiring
+stays with `threejs-3d`; cinematics have no win/lose state, so the game loop
+contract does not apply. **Scaffold only:** all four skills are `planned` — no
+`SKILL.md` exists yet, so do not load them. The shared references and templates
+in the pack are usable now.
+
+| Skill | Folder | When to use it | Status |
+| --- | --- | --- | --- |
+| Scene Director | `ghost-cinematics/scene-director/` | Turn a brief or reference image into one scene plan: subject, look, light, shots, duration, quality profile. | planned |
+| Shot Timeline | `ghost-cinematics/shot-timeline/` | Build one deterministic clock and shot data: exact seeking, gapless shots, `window.cinema` controls. | planned |
+| Look Inspector | `ghost-cinematics/look-inspector/` | Review a running scene against its brief with screenshots and stepped motion evidence, max 3 looks. | planned |
+| Render Producer | `ghost-cinematics/render-producer/` | Produce reproducible frames and, where supported, a video, with an honest delivery report. | planned |
+
+`planned` means the rules are not written yet. A row turns `ready` only when its
+`SKILL.md` exists and its manifest entry is updated in the same change.
