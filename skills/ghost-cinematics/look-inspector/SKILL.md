@@ -46,8 +46,14 @@ count as evidence; anything else is a note, not proof.
   full brightness — outside the shot's own fade/dissolve windows,
   which belong to the cut evidence below, not to the stills:
   - `tin` = the shot's `transitionInDuration` when `transitionIn` is
-    `fade` or `dissolve`, else 0; `tout` = `transitionOutDuration`
-    when `transitionOut` is `fade` or `dissolve`, else 0.
+    `fade` or `dissolve`, else 0.
+  - `tout` = the larger of: the shot's own `transitionOutDuration`
+    when `transitionOut` is `fade` (only the last shot may be > 0,
+    per shot-timeline V7), and the NEXT shot's `transitionInDuration`
+    when that shot's `transitionIn` is `fade` — an inner fade dims
+    this shot over its last `dIn` seconds (shot-timeline step 2).
+    Else 0. A `dissolve` never dims the outgoing live frame (it mixes
+    a frozen final frame), so it adds nothing to `tout`.
   - start still: `t = start + max(0.5/fps, tin + 0.5/fps)`
   - end still: `t = start + duration − max(0.5/fps, tout + 0.5/fps)`
   - middle still: `t = start + duration/2`, clamped into
@@ -68,14 +74,20 @@ count as evidence; anything else is a note, not proof.
   - Hard cut (`dIn = 0`): five PNGs at `b − 2/fps`, `b − 1/fps`, `b`,
     `b + 1/fps`, `b + 2/fps`, named
     `cut-<outgoing-id>-to-<incoming-id>-f1.png` … `-f5.png`.
-  - `fade` or `dissolve` (`dIn > 0`): eight PNGs spanning the entire
-    window — `b − 2/fps`, `b − 1/fps`, `b`, `b + dIn/4`, `b + dIn/2`,
+  - `dissolve` (`dIn > 0`): eight PNGs spanning the mix window —
+    `b − 2/fps`, `b − 1/fps`, `b`, `b + dIn/4`, `b + dIn/2`,
     `b + 3dIn/4`, `b + dIn`, `b + dIn + 1/fps` — named `-f1.png` …
-    `-f8.png`. Five frames around `b` alone would sample only a few
-    frames of a long transition and miss a pop mid-dissolve. The
-    `b + dIn/2` frame is the same mid-mix check `shot-timeline` runs:
-    a dissolve must show both shots mixed there; a fade must move
-    brightness smoothly from frame to frame across the whole window.
+    `-f8.png`. The `b + dIn/2` frame is the same mid-mix check
+    `shot-timeline` runs: both shots mixed there, no pop mid-dissolve.
+  - `fade` (`dIn > 0`): eleven PNGs spanning the FULL dip-to-black
+    window `[b − dIn, b + dIn]`. Shot-timeline dims the outgoing shot
+    over `[b − dIn, b]` before it rises again, so sampling only from
+    `b − 2/fps` would miss the whole first half of the dip. Capture
+    `b − dIn − 1/fps` (full-brightness reference), `b − dIn`,
+    `b − 3dIn/4`, `b − dIn/2`, `b − dIn/4`, `b`, `b + dIn/4`,
+    `b + dIn/2`, `b + 3dIn/4`, `b + dIn`, `b + dIn + 1/fps` — named
+    `-f1.png` … `-f11.png`. Brightness must fall smoothly to black
+    at `b` and rise smoothly after it: no flash or pop on either side.
   One sequence per cut, not one per scene.
 - **Stepped sequence for the opening and closing transitions.** The
   first shot's fade-in and the last shot's fade-out are not inner
