@@ -30,3 +30,10 @@ A separate investigation pack lives in `skills/ghost-inspect/`. When I ask you
 to study how some existing software works, read `skills/ghost-inspect/README.md`
 and follow those five skills in order. That pack needs files or tools you
 actually have; it cannot inspect anything by itself. It is not a game skill.
+
+A separate cinematic-scene pack lives in `skills/ghost-cinematics/`. When I ask
+you to direct a short cinematic browser scene (a game intro, product reveal or
+title sequence), read `skills/ghost-cinematics/README.md` and follow its four
+skills in order, loading only the ones whose row says `ready`. Engine wiring
+stays with `threejs-3d`; cinematics have no win/lose state, so the game loop
+contract does not apply. It is not a game skill.
