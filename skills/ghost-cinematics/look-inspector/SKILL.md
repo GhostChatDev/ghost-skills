@@ -40,13 +40,27 @@ and reproducible — never grab frames off a wall-clock playback. Save
 under `evidence/r<N>/` (N = review round, 1–3). Only these artifacts
 count as evidence; anything else is a note, not proof.
 
-- **Shot stills.** For every shot: three PNG screenshots at
-  `t = start + 0.5/fps` (start), `t = start + duration/2` (middle) and
-  `t = start + duration − 0.5/fps` (end), named
+- **Shot stills.** For every shot: three PNG screenshots, named
   `<shot-id>-start.png`, `<shot-id>-middle.png`, `<shot-id>-end.png`.
-  Take the set at desktop 1280×720 and at phone 390×844 (suffix
-  `-phone`). The offsets keep every capture inside the shot's half-open
-  ownership `[start, start + duration)`.
+  Stills judge composition and silhouette, so they must be taken at
+  full brightness — outside the shot's own fade/dissolve windows,
+  which belong to the cut evidence below, not to the stills:
+  - `tin` = the shot's `transitionInDuration` when `transitionIn` is
+    `fade` or `dissolve`, else 0; `tout` = `transitionOutDuration`
+    when `transitionOut` is `fade` or `dissolve`, else 0.
+  - start still: `t = start + max(0.5/fps, tin + 0.5/fps)`
+  - end still: `t = start + duration − max(0.5/fps, tout + 0.5/fps)`
+  - middle still: `t = start + duration/2`, clamped into
+    `[startStill, endStill]` if a long transition pushes it inside.
+  If `startStill >= endStill` the shot is nothing but transition:
+  that is a sequence defect — report it, do not capture black stills
+  and score them. Take the set at desktop 1280×720 and at phone
+  390×844 (suffix `-phone`). Every capture stays inside the shot's
+  half-open ownership `[start, start + duration)`.
+  Example (`../templates/sequence.example.json`, 30 fps): `establish`
+  fades in over 0.8 s, so its start still is at t ≈ 0.817, not 0.017;
+  `pull-back-title` fades out over the last 0.5 s, so its end still is
+  at t ≈ 11.483, not 11.983.
 - **Stepped motion sequence per cut.** For every inner boundary `b`
   between shots: five PNGs at `b − 2/fps`, `b − 1/fps`, `b`, `b + 1/fps`,
   `b + 2/fps`, named `cut-<outgoing-id>-to-<incoming-id>-f1.png` … `-f5.png`.
