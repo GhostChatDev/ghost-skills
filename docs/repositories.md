@@ -75,6 +75,17 @@ pin the commit SHA (the manifest already asks for one).
 | KDE/krita | GPL-3.0 | not read | not read | not read | not read | editor | Digital painting tool for game art. Licence read from `/repos/KDE/krita/license` (`COPYING`, GPL v3); other fields not kept |
 | IvanMurzak/Unity-MCP | Apache-2.0 | no | main | 2026-11-24 | 4694 | integration | MCP server and CLI that exposes the Unity Editor to an agent |
 
+### Added later (checked 2026-12-08)
+
+The row below comes from a `GET /repos/{owner}/{repo}` call read on
+**2026-12-08**, not the 2026-11-25 pass above. Only the fields recorded from
+that call are filled; every other cell says `not read`, which means no value
+was copied out of the answer for it.
+
+| Repository | Licence (SPDX) | Archived | Default branch | Created | Last push | Stars | Language | Kind | What it is |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| michaelheina/threejs-cinematic-skill-for-agents | MIT | not read | main | 2026-12-04 | 2026-12-04 | not read | JavaScript | not read | not read |
+
 Notes that change how a skill uses these rows:
 
 - **Both renderers default to `dev`.** three.js and PixiJS publish from `dev`,
