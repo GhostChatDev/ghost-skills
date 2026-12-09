@@ -61,11 +61,31 @@ count as evidence; anything else is a note, not proof.
   fades in over 0.8 s, so its start still is at t ≈ 0.817, not 0.017;
   `pull-back-title` fades out over the last 0.5 s, so its end still is
   at t ≈ 11.483, not 11.983.
-- **Stepped motion sequence per cut.** For every inner boundary `b`
-  between shots: five PNGs at `b − 2/fps`, `b − 1/fps`, `b`, `b + 1/fps`,
-  `b + 2/fps`, named `cut-<outgoing-id>-to-<incoming-id>-f1.png` … `-f5.png`.
-  This is the evidence for flashes, pops and transition smoothness —
-  one sequence per cut, not one per scene.
+- **Stepped motion sequence per cut, covering the whole transition.**
+  For every inner boundary `b` between shots, let `dIn` be the incoming
+  shot's `transitionInDuration` when `transitionIn` is `fade` or
+  `dissolve`, else 0.
+  - Hard cut (`dIn = 0`): five PNGs at `b − 2/fps`, `b − 1/fps`, `b`,
+    `b + 1/fps`, `b + 2/fps`, named
+    `cut-<outgoing-id>-to-<incoming-id>-f1.png` … `-f5.png`.
+  - `fade` or `dissolve` (`dIn > 0`): eight PNGs spanning the entire
+    window — `b − 2/fps`, `b − 1/fps`, `b`, `b + dIn/4`, `b + dIn/2`,
+    `b + 3dIn/4`, `b + dIn`, `b + dIn + 1/fps` — named `-f1.png` …
+    `-f8.png`. Five frames around `b` alone would sample only a few
+    frames of a long transition and miss a pop mid-dissolve. The
+    `b + dIn/2` frame is the same mid-mix check `shot-timeline` runs:
+    a dissolve must show both shots mixed there; a fade must move
+    brightness smoothly from frame to frame across the whole window.
+  One sequence per cut, not one per scene.
+- **Stepped sequence for the opening and closing transitions.** The
+  first shot's fade-in and the last shot's fade-out are not inner
+  boundaries but still need motion evidence. When the first shot has
+  `tin > 0`: five PNGs at `0`, `tin/4`, `tin/2`, `3·tin/4`, `tin`,
+  named `open-fade-f1.png` … `-f5.png`. When the last shot has
+  `tout > 0`: five PNGs at `total − tout`, `total − 3·tout/4`,
+  `total − tout/2`, `total − tout/4`, `total`, named
+  `close-fade-f1.png` … `-f5.png`. Judge them like any fade window:
+  smooth brightness steps, no flash, no pop.
 - **Console report.** A text file `console.txt` with every uncaught
   error, console error and warning, and failed network request seen
   during one full play-through plus all seeks, captured the way
@@ -101,7 +121,9 @@ named.
 
 Cuts additionally pass only when their stepped sequence shows no black
 or white flash at a `cut`, no unexplained subject pop, and smooth
-brightness across a `fade` or `dissolve`.
+brightness across the whole `fade` or `dissolve` window. The opening
+and closing fade sequences (`open-fade-*`, `close-fade-*`) are judged
+by the same rule; a missing one makes that criterion can't-tell.
 
 ### 3. Observations vs inferences (write them separately)
 

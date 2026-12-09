@@ -41,8 +41,14 @@ Worked example: a 12 s sequence at 30 fps needs 12 x 30 = 360 frames.
 Frame `n` (0-based, `n = 0 .. frames - 1`) is rendered at exactly
 `t = n / fps`, so the exported frames cover `[0, total)`; `t = total`
 is the final hold used by boundary checks, not an extra export frame.
-If `duration x fps` is not an integer, fix the sequence (change `total`
-or `fps`) before exporting — never round silently and desync the audio.
+If `duration x fps` is not a whole frame count, fix the sequence
+(change `total` or `fps`) before exporting — never round silently and
+desync the audio. Floating-point caution: `total * fps` can miss a
+whole number by ~1e-13 even when the frame count IS whole (4.1 s ×
+30 fps = 122.99999999999999), so a strict `Number.isInteger` wrongly
+aborts valid sequences. Round to the nearest integer and require the
+product to be within 1e-6 of it: that absorbs float error only — a
+genuinely fractional count (0.15 s × 30 fps = 4.5) still throws.
 
 Export stepping replaces the play driver entirely:
 
@@ -51,8 +57,10 @@ Export stepping replaces the play driver entirely:
 // render(t) is the same seek path the live driver uses (shot-timeline).
 async function exportFrames(seq, render, canvas) {
   window.cinema.pause();
-  const frames = seq.total * seq.fps;            // must be an integer
-  if (!Number.isInteger(frames)) throw new Error("duration x fps is not an integer");
+  const product = seq.total * seq.fps;
+  const frames = Math.round(product);            // absorb float error only
+  if (Math.abs(product - frames) > 1e-6)
+    throw new Error("duration x fps is not a whole frame count: " + product);
   const files = [];
   for (let n = 0; n < frames; n++) {
     render(n / seq.fps);                          // exact timeline time
